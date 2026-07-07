@@ -163,4 +163,15 @@ cython_debug/
 models*/
 runs/
 
+# Generated data artifacts for the marimo page live canonically in public/.
+# The copies under static/ are derivable via scripts/ and need not be tracked.
+static/weights.npz
+static/vocab.json
+static/india-states.simplified.geojson
+
+# marimo WASM export outputs (regenerated via `marimo export` / build_site.py).
+/site-embed
+# marimo session cache.
+__marimo__/
+
 .DS_Store

@@ -1,0 +1,63 @@
+/* Match divij-sinha.github.io: Figtree body, Boldonse headings, warm palette.
+   Fonts are provided (base64-embedded) via html_head_file. */
+
+:root {
+  --marimo-text-font: "Figtree", sans-serif;
+  --marimo-heading-font: "Boldonse", system-ui;
+  --marimo-monospace-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body,
+.markdown,
+.prose {
+  font-family: "Figtree", sans-serif !important;
+  color: #333333;
+  background: #eeeeee;
+}
+
+/* Boldonse headings, sized down to feel like a sub-page, not a poster. */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-family: "Boldonse", system-ui !important;
+  font-weight: 400;
+  color: #333333;
+}
+.markdown h1 { font-size: 1.5rem; line-height: 1.5; }
+.markdown h2 { font-size: 1.2rem; }
+.markdown h3 { font-size: 1.05rem; }
+.markdown h4 { font-size: 1rem; }
+
+/* Markdown body text (incl. the generated-names list) stays Figtree, even
+   the bold <strong> names, which can otherwise pick up a different stack. */
+.markdown,
+.markdown p,
+.markdown li,
+.markdown strong,
+.markdown b {
+  font-family: "Figtree", sans-serif !important;
+}
+
+/* Links + selection accents from style.css */
+.markdown a {
+  border-bottom: 0.15rem solid #bbbbbb;
+  color: #333333;
+  text-decoration: none;
+}
+.markdown a:hover { border-bottom-color: transparent; }
+::selection { background: #ffc53a; }
+
+/* Generate button in the site's project-accent orange (#D86020). */
+button[data-kind="primary"],
+.mo-button[data-kind="primary"] {
+  background: #d86020 !important;
+  border-color: #d86020 !important;
+  color: #ffffff !important;
+  font-family: "Figtree", sans-serif !important;
+}
+button[data-kind="primary"]:hover,
+.mo-button[data-kind="primary"]:hover {
+  background: #b94e16 !important;
+  border-color: #b94e16 !important;
+}

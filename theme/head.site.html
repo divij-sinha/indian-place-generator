@@ -1,0 +1,36 @@
+<!-- Site-ready head: references fonts from the site root (like the rest of
+     divij-sinha.github.io) instead of embedding them. Use this when the export
+     is hosted on the site so the ~60KB of font data isn't duplicated. -->
+<!-- Use the site's favicon; overrides marimo's default ./favicon.ico because it
+     comes later in <head> and SVG icons take priority. -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link
+  rel="preload"
+  href="/Figtree-VariableFont_wght.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/Boldonse-Regular.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("/Figtree-VariableFont_wght.woff2") format("woff2-variations");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Boldonse";
+    src: url("/Boldonse-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
