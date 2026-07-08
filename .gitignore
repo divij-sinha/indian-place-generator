@@ -174,4 +174,10 @@ static/india-states.simplified.geojson
 # marimo session cache.
 __marimo__/
 
+# JS-port build output (regenerated via build_site_js.py).
+/site_js_build
+
+# git worktrees used for isolated implementation work.
+.worktrees/
+
 .DS_Store
