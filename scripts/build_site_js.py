@@ -18,7 +18,7 @@ OUT = ROOT / "site_js_build"
 
 FILES = [
     (ROOT / "site_js" / "index.html", OUT / "index.html"),
-    (ROOT / "site_js" / "style.css", OUT / "style.css"),
+    (ROOT / "site_js" / "page-style.css", OUT / "page-style.css"),
     (ROOT / "js" / "model.js", OUT / "model.js"),
     (ROOT / "js" / "app.js", OUT / "app.js"),
     (ROOT / "public" / "weights_flat.json", OUT / "weights_flat.json"),
