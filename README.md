@@ -47,3 +47,36 @@ does). Then link `/place-generator/` from the homepage.
 Theme lives in `theme/`: `site.css` maps marimo's tokens to the site palette;
 `head.html` embeds the fonts (standalone), `head.site.html` references them by
 path (site-ready).
+
+## Static (vanilla JS) version
+
+The marimo/Pyodide export above ships a full Python-in-WASM runtime (~28MB)
+to run what is, at inference time, about 40 lines of NumPy. `js/model.js` is
+a hand-translated JS port of that math (`model_np.py`'s `logits`/`generate`),
+verified against the Python reference by a golden-vector test. No server, no
+Pyodide, no build framework -- ~3MB total, dominated by the weights JSON.
+
+- `js/model.js` -- LSTM inference + sampling, ported from `model_np.py`.
+- `js/app.js` -- UI wiring (map, multiselect, generate button).
+- `site_js/index.html` + `site_js/style.css` -- the hand-written page.
+- `scripts/export_weights_json.py`, `scripts/export_map_paths.py` --
+  flatten `public/weights.npz` and precompute the SVG map paths into JSON
+  the browser fetches directly.
+- `scripts/export_golden_logits.py` + `tests/test_logits_match.js` -- the
+  equivalence test. Run with `node tests/test_logits_match.js`.
+- `scripts/build_site_js.py` -- assembles everything into `site_js_build/`.
+
+### Regenerate and deploy
+
+```sh
+# Fast path: rebuild JS-port data from the current static/ model/geojson,
+# verify equivalence, build, and copy into ../divij-sinha.github.io/place-generator/.
+uv run python scripts/deploy_to_site.py
+
+# After retraining the model or updating the source geojson, also
+# regenerate static/ first (needs torch/shapely):
+uv run python scripts/deploy_to_site.py --retrain-source
+```
+
+The script refuses to deploy if `tests/test_logits_match.js` fails. It does
+not commit or push in the site repo -- review and commit there yourself.
