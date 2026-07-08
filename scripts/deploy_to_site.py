@@ -48,7 +48,12 @@ def _find_projects_dir(start):
 
 
 SITE_REPO = _find_projects_dir(ROOT) / "divij-sinha.github.io"
+# Fixed subdirectory literal, never user-supplied -- safe to shutil.rmtree.
+# Asserted explicitly since that rmtree is destructive and this script is
+# meant to be re-run long after anyone remembers these details.
 SITE_TARGET = SITE_REPO / "place-generator"
+assert SITE_TARGET != SITE_REPO
+assert SITE_REPO in SITE_TARGET.parents
 
 PUBLIC_COPIES = [
     ("weights.npz", "static/weights.npz", "public/weights.npz"),
